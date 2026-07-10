@@ -1,0 +1,186 @@
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen,
+    Ubuntu, Cantarell, "Open Sans", "Helvetica Neue", sans-serif;
+  background-color: #f4f7f6;
+  color: #333;
+  margin: 0;
+  padding: 2rem;
+}
+
+.App {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 2rem;
+  background-color: #ffffff;
+  border-radius: 12px;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.05);
+}
+
+header {
+  text-align: center;
+  border-bottom: 2px solid #eee;
+  padding-bottom: 1rem;
+  margin-bottom: 2rem;
+}
+
+header h1 {
+  color: #1a1a1a;
+  margin: 0;
+}
+
+.controls {
+  display: flex;
+  justify-content: center;
+  gap: 1rem;
+  margin-bottom: 2rem;
+}
+
+.controls button,
+.controls label {
+  font-size: 1rem;
+  padding: 0.8rem 1.5rem;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  background-color: #007aff;
+  color: white;
+  font-weight: 500;
+  transition: background-color 0.2s ease;
+}
+
+.controls button:hover,
+.controls label:hover {
+  background-color: #0056b3;
+}
+
+.controls button:disabled {
+  background-color: #cce4ff;
+  cursor: not-allowed;
+}
+
+.controls input[type="file"] {
+  display: none;
+}
+
+.predictor-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* This container is crucial for overlaying boxes */
+.image-container {
+  position: relative;
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+  background-color: #eee;
+  min-height: 200px;
+}
+
+.image-container img,
+.image-container video {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+.loading-spinner {
+  font-size: 1.2rem;
+  text-align: center;
+  padding: 2rem;
+  color: #555;
+}
+
+.prediction-box {
+  position: absolute;
+  border: 3px solid #00ff41;
+  box-sizing: border-box;
+  box-shadow: 0 0 10px rgba(0, 255, 65, 0.5);
+  border-radius: 4px;
+}
+
+.prediction-label {
+  position: absolute;
+  top: -28px;
+  left: -3px;
+  background-color: #00ff41;
+  color: #000;
+  padding: 4px 8px;
+  font-size: 1rem;
+  font-weight: 600;
+  border-radius: 4px;
+  white-space: nowrap;
+}
+
+/* --- ADD THESE STYLES TO THE END OF App.css --- */
+
+/* Welcome Screen */
+.welcome-container {
+  text-align: center;
+  padding: 4rem 2rem;
+  color: #555;
+  background-color: #fafafa;
+  border-radius: 8px;
+}
+
+.welcome-container h2 {
+  margin-top: 0;
+  color: #333;
+}
+
+/* Modal Overlay */
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(0, 0, 0, 0.7);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+}
+
+/* Modal Content Box */
+.modal-content {
+  background-color: white;
+  padding: 1.5rem;
+  border-radius: 12px;
+  box-shadow: 0 5px 20px rgba(0, 0, 0, 0.2);
+  width: 90%;
+  max-width: 680px; /* 640px for webcam + padding */
+  text-align: center;
+}
+
+.modal-content h3 {
+  margin-top: 0;
+  margin-bottom: 1rem;
+}
+
+/* Modal image/video preview */
+.modal-content img,
+.modal-content video {
+  max-width: 100%;
+  border-radius: 8px;
+}
+
+/* Controls inside the modal */
+.modal-controls {
+  margin-top: 1.5rem;
+  display: flex;
+  justify-content: center;
+  gap: 1rem;
+}
+
+/* Secondary button style for "Cancel" or "Retake" */
+.modal-controls .button-secondary {
+  background-color: #f0f0f0;
+  color: #333;
+  border: 1px solid #ddd;
+}
+
+.modal-controls .button-secondary:hover {
+  background-color: #e5e5e5;
+}
